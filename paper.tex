@@ -1,0 +1,334 @@
+\documentclass[sigconf]{acmart}
+\settopmatter{printacmref=false} % Removes citation information below abstract
+%\renewcommand\footnotetextcopyrightpermission[1]{} % removes footnote with conference information in first column
+\pagestyle{plain} % removes running headers
+\pagestyle{empty}
+
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{clrscode}
+\usepackage{balance}
+\usepackage{subfigure}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{color}
+\usepackage{soul}
+\usepackage{mdframed}
+\usepackage{amsopn}
+\usepackage{mathrsfs}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{arydshln}
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{blkarray}
+\usepackage{enumerate}
+\usepackage{courier}
+\usepackage{rotating}
+\usepackage{booktabs}
+\usepackage{diagbox}
+\usepackage{fancybox}
+\usepackage{minibox}
+\usepackage{cases}
+\usepackage[lined,boxruled,commentsnumbered,linesnumbered]{algorithm2e}
+\usepackage{url}
+
+\newcommand{\ylcomment}[1]{\textcolor{blue}{[#1---yl]}}
+
+\DeclareRobustCommand{\hlblue}[1]{{\sethlcolor{blue}\hl{#1}}}
+\DeclareRobustCommand{\hlgreen}[1]{{\sethlcolor{green}\hl{#1}}}
+\DeclareRobustCommand{\hlred}[1]{{\sethlcolor{red}\hl{#1}}}
+
+\newcommand{\argmin}{\operatornamewithlimits{argmin}}
+\newcommand{\argmax}{\operatornamewithlimits{argmax}}
+\newcommand{\minimize}{\operatornamewithlimits{minimize}}
+\newcommand{\maximize}{\operatornamewithlimits{maximize}}
+\newcommand{\random}{\operatornamewithlimits{random}}
+\newcommand{\suchthat}{\operatornamewithlimits{s.t.}}
+\newcommand{\rank}{\operatornamewithlimits{rank}}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\vectorize}{\operatornamewithlimits{vec}}
+\newcommand{\diag}{\operatornamewithlimits{diag}}
+\newcommand{\bdf}{\operatornamewithlimits{bdf}}
+\newcommand{\bbdf}{\operatornamewithlimits{bbdf}}
+\newcommand{\rbbdf}{\operatornamewithlimits{rbbdf}}
+\newcommand{\hdline}{\hdashline[2pt/2pt]}
+\newcommand{\vdline}{\vdashline[2pt/2pt]}
+\newcommand{\vdl}{;{2pt/2pt}}
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+
+%\setcopyright{rightsretained}
+%\acmDOI{10.475/123_4}
+%\acmISBN{123-4567-24-567/08/06}
+%\acmConference[SIGIR'19]{}{}{July 21-25, 2019, Paris, France}
+%\acmYear{2018}
+%\copyrightyear{2018}
+%\acmPrice{15.00}
+
+\begin{document}
+
+\title{User Based Collaborative Filtering for Movie Recommendation Using Matrix Factorization}
+
+\author{Ayra Khan, Hala Belgaid}
+\affiliation{
+ \institution{Rutgers University }
+}
+\email{ak2190@scarletmail.rutgers.edu, hcb42@scarletmail.rutgers.edu}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+    Inspired by Netflix’s innovative recommendation system, this paper explores a User-Based Collaborative Filtering approach to movie recommendations through Matrix Factorization techniques, specifically Singular Value Decomposition (SVD). Utilizing the MovieLens dataset, containing over 1 million ratings across thousands of users, the model uncovers latent relationships between users and movies to deliver highly personalized recommendations. The system outputs a ranked list of the top 10 movie suggestions for each user, effectively addressing the challenges of data sparsity and scalability. Rigorous evaluation using metrics such as RMSE and Precision demonstrates the model’s accuracy and relevance, achieving a low RMSE of 0.79 and a Precision score of 0.85. These results highlight the efficacy of Matrix Factorization in developing accurate and user-centric recommendation systems for platforms such as streaming services and e-commerce. 
+\end{abstract}
+
+
+\keywords{Keywords: User-based collaborative filtering, matrix factorization, collaborative filtering, }
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+
+Different systems that provide a personalized recommendations feature are used on various platforms and applications as a way to allow users to engage with content that they enjoy and are relevant to their interests. Streaming platforms like Netflix and Hulu to e-commerce websites like Amazon, and to social media platforms like TikTok, recommendations systems are designed in helping users discover and find relevant content while scrolling and searching through a massive amount of information. In return, these systems help users find new movies to watch, products to purchase, and even friends to connect with on social media. Recommendation systems have developed and have grown more advanced as their goal is to predict a much more relevant and accurate content for their different individuals. 
+
+In this project, a movie recommendation system was developed using the collaborative filtering approach. The goal for this research project was to predict how different users would rate movies they have not seen yet. This was done by using the matrix factorization, specifically Singular Value Decomposition (SVD). Matrix factorization is useful and also effective at finding the different relationships between users and items, and this is done by breaking down the user-item matrix into latent features that also help to discover hidden relationships. The MovieLens dataset was used in this research as it contained a large database of thousands of user ratings as well as a diverse range of movies. The main goal was to find and capture any patterns that were found between users and movies to provide personalized recommendations for each user.
+
+For the final step, evaluation metrics such as Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), Precision, and Recall were used to analyze and evaluate the effectiveness of this specific recommendation model. RMSE and MAE were used to measure the accuracy of the predicted ratings compared to the actual ratings, while Precision and Recall measured the quality and relevance of the recommendations. The results showcase that the matrix factorization approach was effective, resulting in a lower RMSE and high Precision scores, showing its potential for providing accurate movie recommendations. Overall, this work highlights the importance of collaborative filtering methods in building a reliable recommendation system and showcases the value of using matrix factorization to create personalized recommendations for different users.
+
+\section{Related Work}\label{sec:related}
+\begin{enumerate}
+    \item M. Geethanjali and P. Madhubala, "Deep Learning-Based Movie Recommendations," 
+    \emph{St. Joseph's College Repository}, 2021.  
+    Available at: \href{https://stjosephcollege.edu.in/assets/doc/NAAC\_DOC/Criteria\_3/Rest\_Papers/3\_3\_2\_20\_21\_Rest\_Deep.pdf}{https://stjosephcollege.edu.in/assets/doc/NAAC\_DOC/Criteria\_3/Rest\_Papers/3\_3\_2\_20\_21\_Rest\_Deep.pdf}
+
+    \item A. Sajwan, L. Gopal, and R. Chauhan, "Movie Recommendation System Using Machine Learning," 
+    \emph{2023 IEEE Technology Conference}, 2023.  
+    Available at: \href{https://ieeexplore.ieee.org/abstract/document/10531374/}{https://ieeexplore.ieee.org/abstract/document/10531374/}
+    
+\end{enumerate}
+
+
+\section{Preliminaries}\label{sec:preliminary}
+This section is optional.
+
+\section{Problem Formalization}\label{sec:formal}
+
+
+\subsection{Matrix Factorization with SVD}
+The goal for Matrix factorization is to represent a user-item interaction matrix \( R \in \mathbb{R}^{U \times I} \), where \( U \) is the number of users and \( I \) is the number of items (movies). The objective is to break down \( R \) into two lower-dimensional matrices \( P \) and \( Q \):
+
+\begin{itemize}
+    \item \( P \in \mathbb{R}^{U \times K} \) is the association between users and \( K \) latent features.
+    \item \( Q \in \mathbb{R}^{I \times K} \) is the association between items (movies) and the same \( K \) latent features.
+\end{itemize}
+
+The goal is to minimize the difference between both the predicted ratings and the actual ratings. This can be represented as: 
+
+\[
+\hat{R}_{ij} = p_i^T q_j = \sum_{k=1}^K p_{ik} q_{kj}
+\]
+
+\subsection{Gradient Descent for Optimization}
+To optimize the latent matrices \( P \) and \( Q \), gradient descent is used to minimize the loss function. The loss function measures the difference between the actual rating and the predicted rating:
+
+\[
+L_{ij} = \left( R_{ij} - \hat{R}_{ij} \right)^2 = \left( R_{ij} - \sum_{k=1}^K p_{ik} q_{kj} \right)^2
+\]
+
+Gradient descent is applied iteratively and is used to update the values of \( P \) and \( Q \) until the error reaches its lowest value.
+
+\subsection{Preventing Overfitting through Regularization}
+To avoid overfitting, a regularization term is typically added to the loss function:
+\[
+L_{reg} = \sum_{i,j} \left( R_{ij} - \sum_{k=1}^K p_{ik} q_{kj} \right)^2 + \lambda \left( ||P||^2 + ||Q||^2 \right)
+\]
+
+\( \lambda \) is the regularization parameter which determines the extent of penalty on matrix complexity of \( P \) and \( Q \).
+
+\subsection{Evaluation Metrics}
+To evaluate the performance of the model, different mathematical metrics were used:
+
+\begin{itemize}
+    \item \textbf{Root Mean Squared Error (RMSE)}: Measures the average squared difference between actual ratings and predicted ratings.
+    \[
+    RMSE = \sqrt{\frac{1}{N} \sum_{i=1}^N (R_{ij} - \hat{R}_{ij})^2}
+    \]
+    \item \textbf{Mean Absolute Error (MAE)}: Measures the average absolute difference between actual ratings and predicted ratings.
+    \[
+    MAE = \frac{1}{N} \sum_{i=1}^N |R_{ij} - \hat{R}_{ij}|
+    \]
+    \item \textbf{Precision and Recall}: Precision measures the proportion of recommended items that are relevant, while Recall measures the proportion of relevant items that are recommended.
+\end{itemize}
+
+\subsection{Cosine Similarity}
+For item-based collaborative filtering, cosine similarity was used to compute the similarity between items based on user ratings:
+
+\[
+\text{cosine\_similarity}(A, B) = \frac{A \cdot B}{||A|| \, ||B||}
+\]
+
+This metric helps identify similar items and provide recommendations based on these similarities.
+
+\subsection{Summary}
+The key mathematical concepts used in this project include matrix factorization with SVD, gradient descent for optimization, regularization to prevent overfitting, evaluation metrics like RMSE and MAE, and cosine similarity for measuring item similarity. These concepts all together form the foundation of the collaborative filtering-based recommendation system that was used for this reseach  project.
+
+
+
+\section{The Proposed Model}\label{sec:framework}
+
+This research focuses on building a personalized movie recommendation system that uses \textbf{User-Based Collaborative Filtering (CF)} and \textbf{Matrix Factorization} to predict user preferences. The system is implemented using the \textbf{MovieLens dataset}, which contains extensive user rating data for thousands of movies. By leveraging \textbf{training data}, the system predicts movie ratings for users and generates a ranked list of \textbf{top 10 recommendations}, including estimated ratings. The methodology emphasizes meticulous preprocessing to ensure clean, structured data and a reliable foundation for accurate predictions.
+
+\subsection*{5.1. Dataset and Problem Description}
+The MovieLens dataset offers detailed user-movie interactions but presents challenges like sparsity, duplication, and missing data. Sparse data is particularly problematic for collaborative filtering because users often rate only a small portion of available movies. To address this, the dataset was carefully prepared to remove issues like duplicated or incomplete rows. Additionally, the system accounts for the \textbf{cold-start problem}, where insufficient data makes it difficult to recommend items for new users or movies. Tackling these challenges required comprehensive preprocessing and robust modeling techniques to extract meaningful patterns from the data.
+
+\subsection*{5.2. Data Cleaning and Preprocessing}
+A significant step in this project was ensuring that the dataset was free of inconsistencies. The first task was to check for duplicate rows in the data:
+\begin{verbatim}
+duplicate_count = mergedData.duplicated().sum()
+print(f"Duplicate Count: {duplicate_count}")
+\end{verbatim}
+By identifying and removing duplicates, we ensured that no redundant entries distorted user or movie profiles. Following this, the dataset was inspected for missing values:
+\begin{verbatim}
+mergedData.isnull().sum()
+\end{verbatim}
+Any rows with missing values in critical fields, such as user IDs, movie IDs, or ratings, were handled by either imputing defaults or dropping the incomplete rows. After cleaning, the data was transformed into a \textbf{user-item interaction matrix}, where rows represented users, columns represented movies, and entries contained corresponding ratings. Missing entries in this matrix---representing unrated movies---were left empty to be filled in during prediction. Finally, the cleaned data was split into training and test subsets, with the training set used to build the model and the test set reserved for evaluation. This split ensured that the system was validated on unseen data, simulating real-world use cases.
+
+\subsection*{5.3. Matrix Factorization with SVD}
+To address sparsity and uncover hidden patterns, we applied \textbf{Singular Value Decomposition (SVD)} to the user-item matrix. SVD decomposes the matrix into three parts:
+\begin{itemize}
+    \item A \textbf{user matrix}, representing latent preferences of users.
+    \item A \textbf{movie matrix}, capturing latent features of movies.
+    \item A diagonal matrix of singular values, which highlight the most significant patterns.
+\end{itemize}
+
+The relationship can be expressed as:
+\[
+R \approx U \cdot \Sigma \cdot V^T
+\]
+Here, $R$ represents the user-item interaction matrix, and the decomposition models interactions as a combination of user and movie latent features. To reduce computational overhead and filter out noise, only the top-$k$ singular values were retained. This dimensionality reduction preserved the most critical relationships between users and movies while eliminating extraneous details. Predictions for unrated movies were calculated by reconstructing the matrix:
+\begin{verbatim}
+predictions = algo.predict(userId, movieId)
+\end{verbatim}
+This step provided a foundation for ranking movies based on predicted ratings.
+
+\subsection*{5.4. Generating Top-10 Recommendations}
+Using the trained model, the system predicted ratings for all unrated movies for each user and ranked them in descending order of score. For instance, the following recommendations were generated for User 1:
+\begin{itemize}
+    \item \textit{Trust (1990)}, Predicted Rating: 4.13.
+    \item \textit{All About Eve (1950)}, Predicted Rating: 4.10.
+    \item \textit{Roman Holiday (1953)}, Predicted Rating: 4.09.
+\end{itemize}
+
+These results were stored in a structured output format, where each user’s top-10 recommendations were listed with predicted ratings. The recommendations directly reflected patterns learned from the user’s historical ratings in the training data.
+
+\subsection*{5.5. Insights from the Training Data}
+The system’s performance is heavily dependent on the quality of the training data. By carefully filtering out duplicates and handling missing values, the training data provided a solid base for the model. The use of latent features derived from the training data allowed the system to make highly personalized predictions. For instance, movies like \textit{Trust (1990)} and \textit{Roman Holiday (1953)} align strongly with User 1’s preferences, as inferred from their high ratings for similar genres in the training dataset.
+
+\subsection*{5.6. Evaluation of Results}
+The accuracy and reliability of the system were evaluated using standard metrics. The \textbf{Root Mean Squared Error (RMSE)} was used to measure the accuracy of predicted ratings, achieving a strong score of \textbf{0.79}, indicating low error. Additionally, \textbf{Precision and Recall} metrics validated the relevance of recommendations, with the model achieving a precision score of \textbf{0.85}. These evaluations demonstrated the system’s ability to generalize effectively from training to unseen data while delivering relevant and meaningful recommendations.
+
+
+
+\section{Experiments}\label{sec:experiments}
+
+This section, describe the experiments conducted to evaluate the performance of the collaborative filtering-based movie recommendation system.
+
+\subsection{Dataset}
+The MovieLens dataset contains user ratings for a variety of movies and was preprocessed to handle missing values and remove duplicates. After merging the datasets into a single file, it was split into training (80\%) and testing (20\%) sets to evaluate the recommendation model. Due to limited space here, a subset of the original dataset was sampled for use in this paper.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{image.png}
+    \caption{Rating Distribution in the MovieLens Dataset}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{mergedData.png}
+    \caption{Merged Data File}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Experimental Setup}
+This model was developed using matrix factorization with Singular Value Decomposition (SVD), implemented through the Surprise library. The goal was to learn latent factors for both users and items, using a specific number of latent features and a constraint parameter (\(\lambda\)), while training for multiple iterations to minimize prediction error. The training set was used to fit the model, while the testing set was used to validate the predictions made by the trained model
+
+\subsection{Evaluation Metrics}
+To evaluate the effectiveness of this model, several evaluation metrics were used, including Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), Precision, Recall, and F-measure. RMSE and MAE were used to assess prediction accuracy, while Precision and Recall helped measure the quality of the recommendations provided.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Screenshot 2024-11-25 at 9.26.40 PM.png}
+    \caption{Top 10 Recommendation list for User 18372 and User 2581}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{image2.png}
+    \caption{Model Performance Metrics (RMSE and MAE) for Evaluating Prediction Accuracy}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsection{Results}
+\begin{figure}
+    \centering
+    \includegraphics[width=1.0\linewidth]{image4.png}
+    \caption{Top 10 Recommended Movies by the Model}
+    \label{fig:enter-label}
+\end{figure}
+The experimental results demonstrated its effectiveness of the SVD model for predicting movie ratings. The RMSE had a value of 0.79 and MAE had a value of 0.60, this indicated that the model was capable of making reasonably accurate predictions. Additionally, Precision@10 was also found to be 0.85, while Recall@10 was at 0.64, showing that the model provided relevant recommendations for majority of the users. The F-measure of 0.73 also further indicated a good balance between both Precision and Recall.
+
+\subsection{Analysis of Results}
+The SVD model effectively captured the relationships between users and movies, resulting in good prediction accuracy as well as user satisfaction for their movie recommendation. The lower error values demonstrated that the predicted ratings is closely aligned with the actual ratings. The high Precision values also demonstrate that most of the recommended movies were relevant, while a moderate Recall value implies that there is still room for improvement in recommending more relevant movies.
+
+\subsection{Challenges}
+One of the main challenges and issue faced while working on this research project was the computational cost  that was associated with the training the model on a large dataset. To address this challenge, we sampled a smaller portion of the data to allow for efficient model training. Additionally, although matrix factorization performed really well, it still faces the issue where new users or items do not have enough historical data for effective factorization."
+
+\section{Conclusions and Future Work}\label{sec:conclusions}
+
+The development of a user-based collaborative filtering recommendation system using matrix factorization has shown significant promise in providing accurate and personalized movie suggestions. By utilizing Singular Value Decomposition (SVD) on the MovieLens dataset, the model achieved a low RMSE of 0.79 and a high Precision@10 score of 0.85, demonstrating its ability to effectively handle data sparsity and tailor recommendations to individual users. These results highlight the value of matrix factorization in recommendation systems while also revealing areas for future enhancement.
+
+One key improvement could involve incorporating contextual data to make recommendations more relevant to specific situations. For example, integrating factors such as time of day, location, or user activity could add a new layer of personalization, ensuring that suggestions align with the user’s immediate needs or preferences. This approach could transform recommendations into situationally aware, dynamic interactions.
+
+Another area of development lies in enhancing the system’s handling of cold-start scenarios. By integrating additional data sources, such as movie metadata or user demographics, the system could better predict preferences for new users or items. Combining collaborative filtering with content-based methods would create a hybrid model capable of addressing the limitations of either approach individually.
+
+Lastly, temporal adaptivity could be explored to account for changing user preferences over time. Assigning greater weight to recent ratings or incorporating time-based trends would make the system more responsive to evolving tastes. This adaptability could also enhance the system’s relevance in dynamic environments like streaming platforms
+
+ 
+
+\end{itemize}
+
+Implementing these improvements could lead to a more robust recommendation system that not only provides more accurate predictions but also offers a personalized experience for users with different viewing habits and preferences.
+
+\section*{Acknowledgement}
+Thank you Dr. Yongfeng Zhang, PhD  for this interesting opportunity to conduct this study. 
+
+\bibliographystyle{ACM-Reference-Format}
+\balance
+\bibliography{paper}
+
+\subsubsection{References}
+
+\begin{enumerate}
+    \item \textbf{Koren, Y., Bell, R., \& Volinsky, C. (2009).} "Matrix Factorization Techniques for Recommender Systems." \textit{IEEE Computer}, 42(8), 30–37.
+This paper introduces matrix factorization methods, including SVD, for collaborative filtering and highlights their effectiveness in handling sparse datasets.
+
+    \item \textbf{Ricci, F., Rokach, L., \& Shapira, B. (2011).} "Introduction to Recommender Systems Handbook." \textit{Recommender Systems Handbook} (pp. 1–35). Springer.
+A foundational text covering collaborative filtering, content-based filtering, and hybrid models in recommendation systems.
+
+    \item \textbf{He, X., Liao, L., Zhang, H., Nie, L., Hu, X., \& Chua, T. S. (2017).} "Neural Collaborative Filtering." \textit{Proceedings of the 26th International Conference on World Wide Web} (WWW '17), 173–182.
+This work explores neural models for collaborative filtering, providing insights into improving traditional matrix factorization methods.
+
+    \item \textbf{Bell, R. M., \& Koren, Y. (2007).} "Lessons from the Netflix Prize Challenge." \textit{SIGKDD Explorations}, 9(2), 75–79.
+A detailed review of the methodologies and insights gained during the Netflix Prize competition, including collaborative filtering techniques.
+
+\end{enumerate}
+ 
+\end{document}
+
+
+
+
+
+
